@@ -1,12 +1,833 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Learning Git</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git cheat sheet</title>
+  <meta name="description" content="What repository, clone, branch, commit, push, pull, diff, merge, rebase, conflicts, pull requests, and issues actually do — with a picture of each one.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23f3efe4'/%3E%3Crect x='7' y='2' width='7' height='7' transform='rotate(45 7 7)' fill='%23c8922a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>Learning Git</h1>
-    <p>This is a simple website to learn Git and GitHub as part of the learning process.</p>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top">Git cheat sheet</a>
+    <p class="header-note">Eleven pictures of one small change</p>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Concepts">
+      <a href="#repository" aria-current="true">Repository</a>
+      <a href="#clone">Clone</a>
+      <a href="#branch">Branch</a>
+      <a href="#commit">Commit</a>
+      <a href="#push-pull">Push / Pull</a>
+      <a href="#diff">Diff</a>
+      <a href="#merge">Merge</a>
+      <a href="#rebase">Rebase</a>
+      <a href="#merge-conflict">Merge conflict</a>
+      <a href="#pull-request">Pull request</a>
+      <a href="#issue">Issue</a>
+    </nav>
+
+    <main id="content">
+      <header class="hero" id="top">
+        <p class="kicker">A visual guide</p>
+        <h1>Git cheat sheet</h1>
+        <p class="deck">What each operation does, what to watch for when you use it, and a picture of it happening. The definitions under each title are the short ones. The paragraphs are the part that keeps you out of trouble.</p>
+        <p class="deck">The pictures follow one change: a login button that ignores the theme. A picture plays when you reach it. Replay any time.</p>
+      </header>
+
+      <noscript class="noscript">
+        <p>Animations need JavaScript. The explanations, cautions, and links still stand without them.</p>
+      </noscript>
+
+      <section class="concept" id="repository" data-anim="repository">
+        <p class="index"><span class="diamond" aria-hidden="true"></span>01</p>
+        <h2>Repository</h2>
+        <p class="lede"><strong>Repository (repo):</strong> the project folder, tracked by Git and hosted on GitHub et al.</p>
+        <div class="concept-grid">
+          <div class="stage">
+            <div class="stage-bar">
+              <p class="stage-kicker">In motion</p>
+              <button type="button" class="replay" data-replay aria-label="Replay the repository picture">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.2-3.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.2 1.8v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Replay
+              </button>
+            </div>
+            <div class="progress" aria-hidden="true"><span></span></div>
+            <div class="stage-frame">
+              <svg viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+                <text class="name" x="28" y="58">project</text>
+                <g transform="translate(28 70)">
+                  <path class="folder-shape" d="M18 0 H92 Q106 0 106 14 V24 H202 Q220 24 220 42 V176 Q220 194 202 194 H18 Q0 194 0 176 V18 Q0 0 18 0 Z"/>
+                  <g class="file later">
+                    <rect class="file-row" x="16" y="48" width="130" height="28" rx="6"/>
+                    <text x="28" y="67">README.md</text>
+                  </g>
+                  <g class="file later">
+                    <rect class="file-row" x="16" y="84" width="150" height="28" rx="6"/>
+                    <text x="28" y="103">index.html</text>
+                  </g>
+                  <g class="file later">
+                    <rect class="file-row" x="16" y="120" width="140" height="28" rx="6"/>
+                    <text x="28" y="139">styles.css</text>
+                  </g>
+                  <g class="git-plate later">
+                    <rect x="124" y="152" width="84" height="32" rx="8"/>
+                    <text x="166" y="173">.git</text>
+                  </g>
+                </g>
+                <line class="link draw" x1="256" y1="168" x2="400" y2="168"/>
+                <polygon class="head later" points="400,168 388,162 388,174"/>
+                <g class="remote later">
+                  <rect class="card" x="408" y="86" width="200" height="164" rx="16"/>
+                  <text class="name" x="428" y="124">origin</text>
+                  <text class="muted" x="428" y="156">hosted copy</text>
+                  <text class="muted" x="428" y="186">GitHub and others</text>
+                </g>
+              </svg>
+            </div>
+            <p class="stage-hint">Swipe sideways if the picture is cut off.</p>
+            <p class="stage-caption" data-final="The folder, its history in .git, and a remote named origin.">A repository starts as the project folder on your machine.</p>
+          </div>
+          <div class="concept-copy">
+            <h3>What it does</h3>
+            <p>A repository is the project folder plus the history Git keeps beside it. The files you edit are the working tree. The hidden <code>.git</code> directory stores every snapshot, the branch pointers, and the configuration. Run <code>git init</code> in a folder and that folder is a repository, even when nobody else can see it. A host such as GitHub, GitLab, or Forgejo holds a second copy. That copy is a remote. Your machine and the host exchange commits. Each copy has its own working files.</p>
+            <p class="command"><span>Command</span><code>git init</code></p>
+            <h3>Considerations</h3>
+            <ul class="considerations">
+              <li>History lives in <code>.git</code>. Copy the project folder and leave that directory behind, and the files travel without their history.</li>
+              <li>Add secrets, dependencies, and build output to <code>.gitignore</code> before the first commit. A password saved once stays in the history until you rewrite it.</li>
+              <li>The repository exists as soon as <code>git init</code> finishes. A host is optional. <code>origin</code> is only the usual name for the remote you add later.</li>
+              <li>One repository per project keeps the history readable. A monorepo is a deliberate choice, for when several projects should share one timeline.</li>
+            </ul>
+            <h3>Resources</h3>
+            <ul class="resources">
+              <li><a href="https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository" target="_blank" rel="noopener noreferrer"><span class="resource-title">Getting a Git Repository</span><span class="resource-source">Pro Git</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories" target="_blank" rel="noopener noreferrer"><span class="resource-title">About repositories</span><span class="resource-source">GitHub Docs</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://git-scm.com/docs/git-init" target="_blank" rel="noopener noreferrer"><span class="resource-title">git init</span><span class="resource-source">Git reference</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="concept" id="clone" data-anim="clone">
+        <p class="index"><span class="diamond" aria-hidden="true"></span>02</p>
+        <h2>Clone</h2>
+        <p class="lede"><strong>Clone:</strong> download a copy of the code to your machine.</p>
+        <div class="concept-grid">
+          <div class="stage">
+            <div class="stage-bar">
+              <p class="stage-kicker">In motion</p>
+              <button type="button" class="replay" data-replay aria-label="Replay the clone picture">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.2-3.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.2 1.8v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Replay
+              </button>
+            </div>
+            <div class="progress" aria-hidden="true"><span></span></div>
+            <div class="stage-frame">
+              <svg viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+                <text class="name" x="20" y="64">origin</text>
+                <text class="name" x="400" y="64">your machine</text>
+                <g transform="translate(20 78)">
+                  <path class="folder-shape" d="M18 0 H92 Q106 0 106 14 V24 H202 Q220 24 220 42 V176 Q220 194 202 194 H18 Q0 194 0 176 V18 Q0 0 18 0 Z"/>
+                  <g>
+                    <rect class="file-row" x="16" y="48" width="130" height="28" rx="6"/>
+                    <text x="28" y="67">README.md</text>
+                  </g>
+                  <g>
+                    <rect class="file-row" x="16" y="84" width="150" height="28" rx="6"/>
+                    <text x="28" y="103">index.html</text>
+                  </g>
+                  <g>
+                    <rect class="file-row" x="16" y="120" width="140" height="28" rx="6"/>
+                    <text x="28" y="139">styles.css</text>
+                  </g>
+                  <g class="git-plate">
+                    <rect x="124" y="152" width="84" height="32" rx="8"/>
+                    <text x="166" y="173">.git</text>
+                  </g>
+                </g>
+                <text class="arrow-label later" x="318" y="156" text-anchor="middle">git clone</text>
+                <line class="arrow draw" x1="252" y1="175" x2="388" y2="175"/>
+                <polygon class="head later" points="388,175 376,169 376,181"/>
+                <g class="packet later" data-x="248" data-y="175" data-x2="392" data-y2="175">
+                  <rect x="-36" y="-16" width="72" height="32" rx="8"/>
+                  <text dy="0.35em">copy</text>
+                </g>
+                <g transform="translate(400 78)">
+                  <path class="folder-shape" d="M18 0 H92 Q106 0 106 14 V24 H202 Q220 24 220 42 V176 Q220 194 202 194 H18 Q0 194 0 176 V18 Q0 0 18 0 Z"/>
+                  <g class="local-file later">
+                    <rect class="file-row" x="16" y="48" width="130" height="28" rx="6"/>
+                    <text x="28" y="67">README.md</text>
+                  </g>
+                  <g class="local-file later">
+                    <rect class="file-row" x="16" y="84" width="150" height="28" rx="6"/>
+                    <text x="28" y="103">index.html</text>
+                  </g>
+                  <g class="local-file later">
+                    <rect class="file-row" x="16" y="120" width="140" height="28" rx="6"/>
+                    <text x="28" y="139">styles.css</text>
+                  </g>
+                  <g class="git-plate local-git later">
+                    <rect x="124" y="152" width="84" height="32" rx="8"/>
+                    <text x="166" y="173">.git</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <p class="stage-hint">Swipe sideways if the picture is cut off.</p>
+            <p class="stage-caption" data-final="Your machine has the history, and origin points back at the source.">The project already lives on a host. origin is the name Git will use for that source.</p>
+          </div>
+          <div class="concept-copy">
+            <h3>What it does</h3>
+            <p>Clone builds a new repository on your machine from one that already exists on a host. You receive the commits, the branches the host advertised, and a checkout of the default branch. Git records the source address under the remote name <code>origin</code>, so later push and pull know where to go. This is the usual way to begin when the project is already on GitHub. The cheat-sheet word “download” covers it, and the thing that arrives is the history, not a zip of the latest files alone.</p>
+            <p class="command"><span>Command</span><code>git clone https://github.com/owner/repo.git</code></p>
+            <h3>Considerations</h3>
+            <ul class="considerations">
+              <li>A normal clone includes every commit, so a long history or committed binaries costs time and disk. <code>git clone --depth 1</code> takes only the latest commit, and some later operations are limited.</li>
+              <li><code>origin</code> is the default remote name. You can pass another, and you can add more remotes afterward.</li>
+              <li>A private repository needs access first: an SSH key or an HTTPS credential. A clone that fails immediately is often a permission problem.</li>
+              <li>You land on the default branch with a clean working tree. Submodules stay empty until you clone them too, with <code>--recurse-submodules</code>.</li>
+            </ul>
+            <h3>Resources</h3>
+            <ul class="resources">
+              <li><a href="https://git-scm.com/docs/git-clone" target="_blank" rel="noopener noreferrer"><span class="resource-title">git clone</span><span class="resource-source">Git reference</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository" target="_blank" rel="noopener noreferrer"><span class="resource-title">Cloning a repository</span><span class="resource-source">GitHub Docs</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://github.com/git-guides/git-clone" target="_blank" rel="noopener noreferrer"><span class="resource-title">git clone</span><span class="resource-source">GitHub Git Guides</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="concept" id="branch" data-anim="branch">
+        <p class="index"><span class="diamond" aria-hidden="true"></span>03</p>
+        <h2>Branch</h2>
+        <p class="lede"><strong>Branch:</strong> a safe parallel timeline to the main codebase.</p>
+        <div class="concept-grid">
+          <div class="stage">
+            <div class="stage-bar">
+              <p class="stage-kicker">In motion</p>
+              <button type="button" class="replay" data-replay aria-label="Replay the branch picture">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.2-3.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.2 1.8v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Replay
+              </button>
+            </div>
+            <div class="progress" aria-hidden="true"><span></span></div>
+            <div class="stage-frame">
+              <svg viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+                <line class="line" x1="48" y1="214" x2="390" y2="214"/>
+                <line class="stem draw feature" x1="200" y1="214" x2="200" y2="96"/>
+                <line class="arm draw feature" x1="200" y1="96" x2="470" y2="96"/>
+                <g class="node" data-x="90" data-y="214" transform="translate(90 214)"><circle r="16"/><text dy="0.35em">c1</text></g>
+                <g class="node" data-x="200" data-y="214" transform="translate(200 214)"><circle r="16"/><text dy="0.35em">c2</text></g>
+                <g class="node" data-x="330" data-y="214" transform="translate(330 214)"><circle r="16"/><text dy="0.35em">c3</text></g>
+                <g class="node c4 later" data-x="330" data-y="96"><circle r="16"/><text dy="0.35em">c4</text></g>
+                <g class="node c5 later" data-x="470" data-y="96"><circle r="16"/><text dy="0.35em">c5</text></g>
+                <g class="label main" data-x="330" data-y="262" transform="translate(330 262)">
+                  <rect x="-36" y="-14" width="72" height="28" rx="14"/>
+                  <text dy="0.35em">main</text>
+                </g>
+                <g class="label feature later" data-x="248" data-y="168" data-x1="330" data-y1="48" data-x2="470" data-y2="48">
+                  <rect x="-46" y="-14" width="92" height="28" rx="14"/>
+                  <text dy="0.35em">feature</text>
+                </g>
+              </svg>
+            </div>
+            <p class="stage-hint">Swipe sideways if the picture is cut off.</p>
+            <p class="stage-caption" data-final="New commits move feature. main still points at the same commit.">main is a pointer to the latest commit on the shared line.</p>
+          </div>
+          <div class="concept-copy">
+            <h3>What it does</h3>
+            <p>A branch is a named pointer to a commit. A second pointer is a parallel line of work. You can keep <code>main</code> stable while <code>feature</code> carries the risky change, such as the login button’s color. New commits on <code>feature</code> move that pointer forward. <code>main</code> stays where it is until someone merges or updates it. The pointers themselves are tiny. They name snapshots the repository already has, which is why creating a branch is fast and why your files look the same the moment the branch exists.</p>
+            <p class="command"><span>Command</span><code>git switch -c feature</code></p>
+            <h3>Considerations</h3>
+            <ul class="considerations">
+              <li>Creating a branch leaves the working tree as it is. The new name points at your current commit until you add another.</li>
+              <li>Short-lived branches are easier to bring back together. A branch that sits for weeks drifts away from <code>main</code> and the eventual merge gets larger.</li>
+              <li><code>main</code> is a convention for the shared line. Protect it on the host so changes arrive through review.</li>
+              <li>Switching branches with unfinished edits either brings those edits along or refuses the switch. Commit or stash before you switch, so the other branch’s files can check out cleanly.</li>
+            </ul>
+            <h3>Resources</h3>
+            <ul class="resources">
+              <li><a href="https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell" target="_blank" rel="noopener noreferrer"><span class="resource-title">Branches in a Nutshell</span><span class="resource-source">Pro Git</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches" target="_blank" rel="noopener noreferrer"><span class="resource-title">About branches</span><span class="resource-source">GitHub Docs</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://www.atlassian.com/git/tutorials/using-branches" target="_blank" rel="noopener noreferrer"><span class="resource-title">Using branches</span><span class="resource-source">Atlassian Git Tutorial</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="concept" id="commit" data-anim="commit">
+        <p class="index"><span class="diamond" aria-hidden="true"></span>04</p>
+        <h2>Commit</h2>
+        <p class="lede"><strong>Commit:</strong> a snapshot + message describing your changes.</p>
+        <div class="concept-grid">
+          <div class="stage">
+            <div class="stage-bar">
+              <p class="stage-kicker">In motion</p>
+              <button type="button" class="replay" data-replay aria-label="Replay the commit picture">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.2-3.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.2 1.8v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Replay
+              </button>
+            </div>
+            <div class="progress" aria-hidden="true"><span></span></div>
+            <div class="stage-frame">
+              <svg viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+                <rect class="card" x="28" y="28" width="276" height="250" rx="16"/>
+                <text class="name" x="48" y="60">styles.css</text>
+                <text x="48" y="108">.button {</text>
+                <rect class="hl-edit later" x="40" y="124" width="248" height="34" rx="6"/>
+                <text class="old-line" x="48" y="147">  color: blue;</text>
+                <text class="new-line later good" x="48" y="147">  color: gold;</text>
+                <text x="48" y="186">}</text>
+                <g class="staged later">
+                  <rect x="48" y="214" width="96" height="30" rx="8"/>
+                  <text x="96" y="234">staged</text>
+                </g>
+                <line class="rail" x1="360" y1="150" x2="580" y2="150"/>
+                <line class="connector draw" x1="312" y1="150" x2="360" y2="150"/>
+                <g class="node" data-x="400" data-y="150" transform="translate(400 150)"><circle r="16"/><text dy="0.35em">c1</text></g>
+                <g class="node" data-x="490" data-y="150" transform="translate(490 150)"><circle r="16"/><text dy="0.35em">c2</text></g>
+                <g class="node mine c3 later" data-x="580" data-y="150"><circle r="16"/><text dy="0.35em">c3</text></g>
+                <g class="message later">
+                  <rect class="card" x="360" y="196" width="250" height="96" rx="12"/>
+                  <text class="muted" x="378" y="222">message</text>
+                  <text x="378" y="252">Fix the login</text>
+                  <text x="378" y="274">button theme</text>
+                </g>
+              </svg>
+            </div>
+            <p class="stage-hint">Swipe sideways if the picture is cut off.</p>
+            <p class="stage-caption" data-final="The new commit is a snapshot plus a message. History grew by one.">You edit styles.css in the working tree. History has not changed yet.</p>
+          </div>
+          <div class="concept-copy">
+            <h3>What it does</h3>
+            <p>A commit freezes a snapshot of your tracked files and stores a message about why the change exists. It also points at a parent commit, which is how history forms a chain. Editing <code>styles.css</code> only changes the working tree. Staging chooses which of those edits the next snapshot includes. The message travels with the snapshot, so someone can read the history later and see that the login button’s color was fixed on purpose. Git calculates a diff when you ask for one. What it stores is the snapshot.</p>
+            <p class="command"><span>Command</span><code>git add styles.css</code><code>git commit -m "Fix the login button theme"</code></p>
+            <h3>Considerations</h3>
+            <ul class="considerations">
+              <li>The commit records the staging area. Look at <code>git diff --staged</code> before you commit, so the snapshot matches the change you mean to keep.</li>
+              <li>Write the message for a teammate who was away: the change and the reason, in the imperative. “Fix the login button theme” ages better than “updates”. <a href="https://cbea.ms/git-commit/" target="_blank" rel="noopener noreferrer">Chris Beams’ note</a> is the short version of this advice.</li>
+              <li>Small commits are easier to review, revert, and bisect. A commit that fixes the button and renames the whole stylesheet is doing two jobs.</li>
+              <li><code>git commit --amend</code> rewrites the latest commit. Reasonable while that commit is still only on your machine. Surprising once someone else has pulled it.</li>
+            </ul>
+            <h3>Resources</h3>
+            <ul class="resources">
+              <li><a href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository" target="_blank" rel="noopener noreferrer"><span class="resource-title">Recording Changes to the Repository</span><span class="resource-source">Pro Git</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://git-scm.com/docs/git-commit" target="_blank" rel="noopener noreferrer"><span class="resource-title">git commit</span><span class="resource-source">Git reference</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://cbea.ms/git-commit/" target="_blank" rel="noopener noreferrer"><span class="resource-title">How to Write a Git Commit Message</span><span class="resource-source">Chris Beams</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="concept" id="push-pull" data-anim="push-pull">
+        <p class="index"><span class="diamond" aria-hidden="true"></span>05</p>
+        <h2>Push / Pull</h2>
+        <p class="lede"><strong>Push / Pull:</strong> upload to / download from the hosted repository.</p>
+        <div class="concept-grid">
+          <div class="stage">
+            <div class="stage-bar">
+              <p class="stage-kicker">In motion</p>
+              <button type="button" class="replay" data-replay aria-label="Replay the push and pull picture">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.2-3.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.2 1.8v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Replay
+              </button>
+            </div>
+            <div class="progress" aria-hidden="true"><span></span></div>
+            <div class="stage-frame">
+              <svg viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+                <rect class="card" x="12" y="24" width="236" height="312" rx="16"/>
+                <rect class="card" x="392" y="24" width="236" height="312" rx="16"/>
+                <text class="name" x="28" y="56">Your machine</text>
+                <text class="name" x="408" y="56">Hosted repo</text>
+                <line class="rail" x1="48" y1="176" x2="222" y2="176"/>
+                <line class="rail" x1="428" y1="176" x2="602" y2="176"/>
+                <g class="node" data-x="48" data-y="176" transform="translate(48 176)"><circle r="14"/><text dy="0.35em">c1</text></g>
+                <g class="node" data-x="106" data-y="176" transform="translate(106 176)"><circle r="14"/><text dy="0.35em">c2</text></g>
+                <g class="node mine" data-x="164" data-y="176" transform="translate(164 176)"><circle r="14"/><text dy="0.35em">c3</text></g>
+                <g class="node theirs local-c4 later" data-x="222" data-y="176"><circle r="14"/><text dy="0.35em">c4</text></g>
+                <g class="node" data-x="428" data-y="176" transform="translate(428 176)"><circle r="14"/><text dy="0.35em">c1</text></g>
+                <g class="node" data-x="486" data-y="176" transform="translate(486 176)"><circle r="14"/><text dy="0.35em">c2</text></g>
+                <g class="node mine remote-c3 later" data-x="544" data-y="176"><circle r="14"/><text dy="0.35em">c3</text></g>
+                <g class="node theirs remote-c4 later" data-x="602" data-y="176"><circle r="14"/><text dy="0.35em">c4</text></g>
+                <g class="node mine traveler-push later" data-x="164" data-y="176" data-x2="544" data-y2="176"><circle r="14"/><text dy="0.35em">c3</text></g>
+                <g class="node theirs traveler-pull later" data-x="602" data-y="176" data-x2="222" data-y2="176"><circle r="14"/><text dy="0.35em">c4</text></g>
+                <text class="dir-push later" x="320" y="118" text-anchor="middle">push</text>
+                <line class="arrow-push draw" x1="270" y1="136" x2="370" y2="136"/>
+                <polygon class="head head-push later" points="370,136 358,130 358,142"/>
+                <text class="dir-pull later" x="320" y="230" text-anchor="middle">pull</text>
+                <line class="arrow-pull draw" x1="370" y1="214" x2="270" y2="214"/>
+                <polygon class="head head-pull later" points="270,214 282,208 282,220"/>
+                <rect class="card" x="28" y="248" width="204" height="34" rx="8"/>
+                <text x="42" y="270">styles.css · edited</text>
+                <text class="stays later muted" x="28" y="312">stays on your machine</text>
+              </svg>
+            </div>
+            <p class="stage-hint">Swipe sideways if the picture is cut off.</p>
+            <p class="stage-caption" data-final="Push sent your commit up. Pull brought a teammate's commit down.">Your machine has a commit the hosted repo has not seen yet.</p>
+          </div>
+          <div class="concept-copy">
+            <h3>What it does</h3>
+            <p>Push sends commits you have that the remote lacks, and moves the remote branch pointer to match. Pull does the other half of the exchange: it downloads commits the remote has and integrates them into your current branch. Between the two, a shared branch stays in step. Fetch is the quieter sibling of pull. It downloads the new commits and updates <code>origin/main</code>, and leaves the branch you are standing on alone until you merge or rebase.</p>
+            <p class="command"><span>Command</span><code>git push</code><code>git pull</code></p>
+            <h3>Considerations</h3>
+            <ul class="considerations">
+              <li>Push sends commits and moves a branch pointer. Edits you have not committed stay on your machine, including the unsaved color tweak in the picture.</li>
+              <li>Push is refused when the remote branch has commits you do not have yet. Pull or fetch first. A force push replaces history other people may already be using. If you must update a branch you rewrote, <code>--force-with-lease</code> refuses to overwrite commits you have not seen.</li>
+              <li>Pull merges those incoming commits into your current branch, and that merge can stop on conflicts. <code>git fetch</code> lets you look before you integrate.</li>
+              <li><code>git push -u origin HEAD</code> once, and later push and pull know which remote branch you mean.</li>
+            </ul>
+            <h3>Resources</h3>
+            <ul class="resources">
+              <li><a href="https://docs.github.com/en/get-started/using-git/pushing-commits-to-a-remote-repository" target="_blank" rel="noopener noreferrer"><span class="resource-title">Pushing commits to a remote repository</span><span class="resource-source">GitHub Docs</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://docs.github.com/en/get-started/using-git/getting-changes-from-a-remote-repository" target="_blank" rel="noopener noreferrer"><span class="resource-title">Getting changes from a remote repository</span><span class="resource-source">GitHub Docs</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://git-scm.com/docs/git-pull" target="_blank" rel="noopener noreferrer"><span class="resource-title">git pull</span><span class="resource-source">Git reference</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="concept" id="diff" data-anim="diff">
+        <p class="index"><span class="diamond" aria-hidden="true"></span>06</p>
+        <h2>Diff</h2>
+        <p class="lede"><strong>Diff:</strong> the visual difference between two versions of code from two different branches.</p>
+        <div class="concept-grid">
+          <div class="stage">
+            <div class="stage-bar">
+              <p class="stage-kicker">In motion</p>
+              <button type="button" class="replay" data-replay aria-label="Replay the diff picture">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.2-3.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.2 1.8v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Replay
+              </button>
+            </div>
+            <div class="progress" aria-hidden="true"><span></span></div>
+            <div class="stage-frame">
+              <svg viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+                <defs>
+                  <clipPath id="clip-main"><rect x="16" y="16" width="286" height="304" rx="16"/></clipPath>
+                  <clipPath id="clip-feature"><rect x="338" y="16" width="286" height="304" rx="16"/></clipPath>
+                </defs>
+                <g clip-path="url(#clip-main)">
+                  <rect class="card" x="16" y="16" width="286" height="304"/>
+                  <rect class="ink" x="16" y="16" width="286" height="46"/>
+                  <text class="on-dark" x="32" y="45">main</text>
+                  <rect class="hl-del later" x="28" y="74" width="262" height="32" rx="6"/>
+                  <rect class="hl-del later" x="28" y="118" width="262" height="32" rx="6"/>
+                  <text class="editable" x="36" y="96">function greet() {</text>
+                  <text class="editable" x="36" y="140">  return "hi";</text>
+                  <text x="36" y="184">}</text>
+                  <line class="strike draw" x1="36" y1="90" x2="210" y2="90"/>
+                  <line class="strike draw" x1="36" y1="134" x2="168" y2="134"/>
+                </g>
+                <g clip-path="url(#clip-feature)">
+                  <rect class="card" x="338" y="16" width="286" height="304"/>
+                  <rect class="ink" x="338" y="16" width="286" height="46"/>
+                  <text class="on-dark" x="354" y="45">feature</text>
+                  <rect class="hl-add later" x="350" y="74" width="262" height="32" rx="6"/>
+                  <rect class="hl-add later" x="350" y="118" width="262" height="32" rx="6"/>
+                  <text class="gone" x="358" y="96">function greet() {</text>
+                  <text class="gone" x="358" y="140">  return "hi";</text>
+                  <text class="added good later" x="358" y="96">function greet(name) {</text>
+                  <text class="added good later" x="358" y="140">  return "hi, " + name;</text>
+                  <text x="358" y="184">}</text>
+                </g>
+                <text class="minus later bad" x="320" y="96" text-anchor="middle">−</text>
+                <text class="plus later good" x="320" y="140" text-anchor="middle">+</text>
+                <text class="key later" x="320" y="346" text-anchor="middle">− removed on main    + added on feature</text>
+              </svg>
+            </div>
+            <p class="stage-hint">Swipe sideways if the picture is cut off.</p>
+            <p class="stage-caption" data-final="Red marks lines feature removed. Green marks lines it added.">Both branches start from the same greeting.</p>
+          </div>
+          <div class="concept-copy">
+            <h3>What it does</h3>
+            <p>A diff is a view of what changed between two versions of the code. On a pull request that is usually two branches: what <code>feature</code> would do to <code>main</code>. Lines that go away are removals. Lines that show up are additions. The same comparison works for your uncommitted edits, for what you have staged, and for any two commits. Git stores snapshots in the commits and builds the diff when you ask. The “Files changed” tab on GitHub is this comparison for the pull request.</p>
+            <p class="command"><span>Command</span><code>git diff</code><code>git diff main...feature</code></p>
+            <h3>Considerations</h3>
+            <ul class="considerations">
+              <li><code>git diff</code> shows edits you have not staged. <code>git diff --staged</code> shows what the next commit will contain. They diverge on purpose once you have staged only part of your work.</li>
+              <li><code>git diff main...feature</code> with three dots shows what <code>feature</code> changed since it split from <code>main</code>. That is the pull-request comparison. Two dots compares the two tips directly, and can include other people’s commits on <code>main</code>.</li>
+              <li>A huge diff is sometimes a formatter or a line-ending change. Read the shape of it before you treat it as a rewrite.</li>
+              <li>Renames can hide inside a delete plus an add unless detection is on. <code>git diff -M</code> asks Git to look for them.</li>
+            </ul>
+            <h3>Resources</h3>
+            <ul class="resources">
+              <li><a href="https://git-scm.com/docs/git-diff" target="_blank" rel="noopener noreferrer"><span class="resource-title">git diff</span><span class="resource-source">Git reference</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-comparing-branches-in-pull-requests" target="_blank" rel="noopener noreferrer"><span class="resource-title">Comparing branches in pull requests</span><span class="resource-source">GitHub Docs</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://www.atlassian.com/git/tutorials/saving-changes/git-diff" target="_blank" rel="noopener noreferrer"><span class="resource-title">git diff</span><span class="resource-source">Atlassian Git Tutorial</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="concept" id="merge" data-anim="merge">
+        <p class="index"><span class="diamond" aria-hidden="true"></span>07</p>
+        <h2>Merge</h2>
+        <p class="lede"><strong>Merge:</strong> combine a branch back into another branch.</p>
+        <div class="concept-grid">
+          <div class="stage">
+            <div class="stage-bar">
+              <p class="stage-kicker">In motion</p>
+              <button type="button" class="replay" data-replay aria-label="Replay the merge picture">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.2-3.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.2 1.8v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Replay
+              </button>
+            </div>
+            <div class="progress" aria-hidden="true"><span></span></div>
+            <div class="stage-frame">
+              <svg viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+                <line class="line" x1="28" y1="220" x2="300" y2="220"/>
+                <line class="line feature" x1="164" y1="220" x2="164" y2="104"/>
+                <line class="line feature" x1="164" y1="104" x2="390" y2="104"/>
+                <line class="to-merge draw" x1="264" y1="220" x2="520" y2="220"/>
+                <line class="from-feature draw feature" x1="390" y1="104" x2="390" y2="220"/>
+                <g class="node" data-x="64" data-y="220" transform="translate(64 220)"><circle r="16"/><text dy="0.35em">c1</text></g>
+                <g class="node" data-x="164" data-y="220" transform="translate(164 220)"><circle r="16"/><text dy="0.35em">c2</text></g>
+                <g class="node" data-x="264" data-y="220" transform="translate(264 220)"><circle r="16"/><text dy="0.35em">c3</text></g>
+                <g class="node" data-x="264" data-y="104" transform="translate(264 104)"><circle r="16"/><text dy="0.35em">c4</text></g>
+                <g class="node" data-x="390" data-y="104" transform="translate(390 104)"><circle r="16"/><text dy="0.35em">c5</text></g>
+                <g class="node merge merge-node later" data-x="520" data-y="220"><circle r="16"/><text dy="0.35em">M</text></g>
+                <g class="label feature" data-x="390" data-y="52" transform="translate(390 52)">
+                  <rect x="-46" y="-14" width="92" height="28" rx="14"/>
+                  <text dy="0.35em">feature</text>
+                </g>
+                <g class="label main" data-x="264" data-y="272" data-x2="520" data-y2="272" transform="translate(264 272)">
+                  <rect x="-36" y="-14" width="72" height="28" rx="14"/>
+                  <text dy="0.35em">main</text>
+                </g>
+              </svg>
+            </div>
+            <p class="stage-hint">Swipe sideways if the picture is cut off.</p>
+            <p class="stage-caption" data-final="main points at a merge commit with two parents. feature stays where it was.">Both lines have new commits, so main cannot slide forward.</p>
+          </div>
+          <div class="concept-copy">
+            <h3>What it does</h3>
+            <p>Merge joins one branch into the branch you have checked out. You stand on <code>main</code> and merge <code>feature</code>, and <code>main</code> gains the button fix. If <code>main</code> has no commits of its own since the branches split, Git can fast-forward: it slides the <code>main</code> pointer forward and writes nothing new. If both sides have moved, Git writes a merge commit whose two parents are the two tips. The graph shows the join. The <code>feature</code> pointer stays where it was until you delete that name.</p>
+            <p class="command"><span>Command</span><code>git switch main</code><code>git merge feature</code></p>
+            <h3>Considerations</h3>
+            <ul class="considerations">
+              <li>A merge commit keeps both lines of history reachable. That is the picture above: <code>M</code> has two parents, <code>c3</code> and <code>c5</code>.</li>
+              <li>A fast-forward leaves no merge commit, because <code>main</code> had not moved. <code>git merge --no-ff</code> writes the merge commit anyway, which some teams want so every feature is a visible join.</li>
+              <li>Merging does not delete <code>feature</code>. Delete the pointer when you are finished with it: <code>git branch -d feature</code>.</li>
+              <li><code>git merge --abort</code> abandons a merge you have not completed and puts the branch back where it was.</li>
+            </ul>
+            <h3>Resources</h3>
+            <ul class="resources">
+              <li><a href="https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging" target="_blank" rel="noopener noreferrer"><span class="resource-title">Basic Branching and Merging</span><span class="resource-source">Pro Git</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://git-scm.com/docs/git-merge" target="_blank" rel="noopener noreferrer"><span class="resource-title">git merge</span><span class="resource-source">Git reference</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://www.atlassian.com/git/tutorials/using-branches/git-merge" target="_blank" rel="noopener noreferrer"><span class="resource-title">git merge</span><span class="resource-source">Atlassian Git Tutorial</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="concept" id="rebase" data-anim="rebase">
+        <p class="index"><span class="diamond" aria-hidden="true"></span>08</p>
+        <h2>Rebase</h2>
+        <p class="lede"><strong>Rebase:</strong> replay your commits on top of the latest <code>main</code>.</p>
+        <div class="concept-grid">
+          <div class="stage">
+            <div class="stage-bar">
+              <p class="stage-kicker">In motion</p>
+              <button type="button" class="replay" data-replay aria-label="Replay the rebase picture">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.2-3.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.2 1.8v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Replay
+              </button>
+            </div>
+            <div class="progress" aria-hidden="true"><span></span></div>
+            <div class="stage-frame">
+              <svg viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+                <line class="line" x1="32" y1="248" x2="330" y2="248"/>
+                <path class="feature-line line feature" d="M70 248 V112 H320"/>
+                <line class="replay-line draw" x1="282" y1="248" x2="548" y2="248"/>
+                <g class="node ghost later" data-x="176" data-y="112"><circle r="16"/><text dy="0.35em">c4</text></g>
+                <g class="node ghost later" data-x="294" data-y="112"><circle r="16"/><text dy="0.35em">c5</text></g>
+                <g class="node" data-x="70" data-y="248" transform="translate(70 248)"><circle r="16"/><text dy="0.35em">c1</text></g>
+                <g class="node" data-x="176" data-y="248" transform="translate(176 248)"><circle r="16"/><text dy="0.35em">c2</text></g>
+                <g class="node" data-x="282" data-y="248" transform="translate(282 248)"><circle r="16"/><text dy="0.35em">c3</text></g>
+                <g class="node c4" data-x="176" data-y="112" data-x2="400" data-y2="248" transform="translate(176 112)">
+                  <circle r="16"/>
+                  <text class="old-name" dy="0.35em">c4</text>
+                  <text class="new-name later" dy="0.35em">c4′</text>
+                </g>
+                <g class="node c5" data-x="294" data-y="112" data-x2="512" data-y2="248" transform="translate(294 112)">
+                  <circle r="16"/>
+                  <text class="old-name" dy="0.35em">c5</text>
+                  <text class="new-name later" dy="0.35em">c5′</text>
+                </g>
+                <g class="label main" data-x="282" data-y="304" transform="translate(282 304)">
+                  <rect x="-36" y="-14" width="72" height="28" rx="14"/>
+                  <text dy="0.35em">main</text>
+                </g>
+                <g class="label feature" data-x="294" data-y="60" data-x2="512" data-y2="200" transform="translate(294 60)">
+                  <rect x="-46" y="-14" width="92" height="28" rx="14"/>
+                  <text dy="0.35em">feature</text>
+                </g>
+              </svg>
+            </div>
+            <p class="stage-hint">Swipe sideways if the picture is cut off.</p>
+            <p class="stage-caption" data-final="Those are new commits on feature. main itself has not moved.">main has moved on. feature still starts from an older commit.</p>
+          </div>
+          <div class="concept-copy">
+            <h3>What it does</h3>
+            <p>Rebase takes the commits that are on your branch and not on the base, and replays those changes as new commits starting at the tip of the base. After you rebase <code>feature</code> onto <code>main</code>, <code>feature</code> reads as if you had started it from today’s <code>main</code>. The button fix is still the button fix. The commits that carry it are new, with new hashes, because a commit’s identity includes its parent. The old commits are left behind, drawn dashed in the picture. <code>main</code>’s pointer does not move. You are still on <code>feature</code>, now sitting further ahead of <code>main</code>.</p>
+            <p class="command"><span>Command</span><code>git switch feature</code><code>git rebase main</code></p>
+            <h3>Considerations</h3>
+            <ul class="considerations">
+              <li>Same patch, new commit. Anyone who already fetched the old <code>c4</code> and <code>c5</code> has a different history from yours after the rebase.</li>
+              <li>Rebase commits that are still only yours. Once other people have based work on them, rewriting those commits makes their copies hard to reconcile.</li>
+              <li>The everyday use is updating a feature branch before review: <code>git fetch</code>, then <code>git rebase origin/main</code> while you are on <code>feature</code>.</li>
+              <li>If a replay stops on a conflict, fix the file, <code>git add</code> it, and run <code>git rebase --continue</code>. <code>git rebase --abort</code> puts the branch back.</li>
+            </ul>
+            <h3>Resources</h3>
+            <ul class="resources">
+              <li><a href="https://git-scm.com/book/en/v2/Git-Branching-Rebasing" target="_blank" rel="noopener noreferrer"><span class="resource-title">Rebasing</span><span class="resource-source">Pro Git</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://git-scm.com/docs/git-rebase" target="_blank" rel="noopener noreferrer"><span class="resource-title">git rebase</span><span class="resource-source">Git reference</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase" target="_blank" rel="noopener noreferrer"><span class="resource-title">git rebase</span><span class="resource-source">Atlassian Git Tutorial</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="concept" id="merge-conflict" data-anim="conflict">
+        <p class="index"><span class="diamond" aria-hidden="true"></span>09</p>
+        <h2>Merge conflict</h2>
+        <p class="lede"><strong>Merge conflict:</strong> two changes touched the same lines; you choose.</p>
+        <div class="concept-grid">
+          <div class="stage">
+            <div class="stage-bar">
+              <p class="stage-kicker">In motion</p>
+              <button type="button" class="replay" data-replay aria-label="Replay the merge conflict picture">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.2-3.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.2 1.8v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Replay
+              </button>
+            </div>
+            <div class="progress" aria-hidden="true"><span></span></div>
+            <div class="stage-frame">
+              <svg viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+                <g class="chip later" data-x="-8" data-y="118" data-x2="14">
+                  <rect class="card" width="146" height="78" rx="12"/>
+                  <text class="name" x="16" y="32">main</text>
+                  <text x="16" y="58">color: blue;</text>
+                </g>
+                <g class="chip later" data-x="500" data-y="118" data-x2="478">
+                  <rect class="card" width="146" height="78" rx="12"/>
+                  <text class="name" x="16" y="32">feature</text>
+                  <text x="16" y="58">color: gold;</text>
+                </g>
+                <g class="file-shake">
+                  <rect class="card" x="168" y="24" width="304" height="312" rx="16"/>
+                  <text class="name" x="188" y="58">styles.css</text>
+                  <g class="clean">
+                    <text x="188" y="112">.button {</text>
+                    <text x="188" y="156">  color: blue;</text>
+                    <text x="188" y="200">}</text>
+                  </g>
+                  <g class="markers later">
+                    <text x="188" y="100">.button {</text>
+                    <text class="bad" x="188" y="132">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</text>
+                    <text x="188" y="160">  color: blue;</text>
+                    <text class="muted" x="188" y="188">=======</text>
+                    <text class="good" x="188" y="216">  color: gold;</text>
+                    <text class="good" x="188" y="244">&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature</text>
+                    <text x="188" y="280">}</text>
+                  </g>
+                  <g class="resolved later">
+                    <text x="188" y="112">.button {</text>
+                    <rect class="hl-add" x="180" y="132" width="276" height="34" rx="6"/>
+                    <text class="good" x="188" y="156">  color: gold;</text>
+                    <text x="188" y="200">}</text>
+                    <rect x="188" y="236" width="118" height="30" rx="15" fill="#d7eadc" stroke="#1e6b45"/>
+                    <text x="247" y="256" text-anchor="middle">resolved</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <p class="stage-hint">Swipe sideways if the picture is cut off.</p>
+            <p class="stage-caption" data-final="The markers are gone. Stage the file and continue the merge or rebase.">main set the button to blue. feature set the same line to gold.</p>
+          </div>
+          <div class="concept-copy">
+            <h3>What it does</h3>
+            <p>A merge or a rebase stops when both sides changed the same lines and Git cannot apply both edits. In the picture, <code>main</code> set the button to blue and <code>feature</code> set that same declaration to gold. Git writes conflict markers into the working file, with both versions spelled out between <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. You edit the file into the result you actually want, delete the markers, and stage it. Then you continue the merge or the rebase. Git will not pick a side for you.</p>
+            <p class="command"><span>Command</span><code>git add styles.css</code><code>git merge --continue</code></p>
+            <h3>Considerations</h3>
+            <ul class="considerations">
+              <li>Git stops where both sides edited the same lines, or where one side deleted a file the other side changed. The rest of the file can already be applied.</li>
+              <li>The resolved file contains the content you want, markers included in the deletion. A marker left behind is a broken file that can still be committed.</li>
+              <li>During a merge, “ours” is the branch you are on and “theirs” is the branch you are merging in. During a rebase those names are swapped, because Git is replaying your commits on top of the other branch. Read the labels in the file.</li>
+              <li>Sometimes one side is the right result. Often the right result is a third version that keeps both edits. Gold can replace blue. Two bug fixes in the same function usually both need to survive.</li>
+            </ul>
+            <h3>Resources</h3>
+            <ul class="resources">
+              <li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/about-merge-conflicts" target="_blank" rel="noopener noreferrer"><span class="resource-title">About merge conflicts</span><span class="resource-source">GitHub Docs</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-on-github" target="_blank" rel="noopener noreferrer"><span class="resource-title">Resolving a merge conflict on GitHub</span><span class="resource-source">GitHub Docs</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts" target="_blank" rel="noopener noreferrer"><span class="resource-title">Merge conflicts</span><span class="resource-source">Atlassian Git Tutorial</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="concept" id="pull-request" data-anim="pull-request">
+        <p class="index"><span class="diamond" aria-hidden="true"></span>10</p>
+        <h2>Pull request</h2>
+        <p class="lede"><strong>Pull request (PR):</strong> “please review and merge my branch.”</p>
+        <div class="concept-grid">
+          <div class="stage">
+            <div class="stage-bar">
+              <p class="stage-kicker">In motion</p>
+              <button type="button" class="replay" data-replay aria-label="Replay the pull request picture">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.2-3.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.2 1.8v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Replay
+              </button>
+            </div>
+            <div class="progress" aria-hidden="true"><span></span></div>
+            <div class="stage-frame">
+              <svg viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+                <line class="line" x1="40" y1="72" x2="270" y2="72"/>
+                <line class="line feature" x1="158" y1="72" x2="158" y2="32"/>
+                <line class="line feature" x1="158" y1="32" x2="328" y2="32"/>
+                <line class="join draw" x1="238" y1="72" x2="430" y2="72"/>
+                <g class="node" data-x="78" data-y="72" transform="translate(78 72)"><circle r="12"/><text dy="0.35em">c1</text></g>
+                <g class="node" data-x="158" data-y="72" transform="translate(158 72)"><circle r="12"/><text dy="0.35em">c2</text></g>
+                <g class="node" data-x="238" data-y="72" transform="translate(238 72)"><circle r="12"/><text dy="0.35em">c3</text></g>
+                <g class="node" data-x="238" data-y="32" transform="translate(238 32)"><circle r="12"/><text dy="0.35em">c4</text></g>
+                <g class="node" data-x="328" data-y="32" transform="translate(328 32)"><circle r="12"/><text dy="0.35em">c5</text></g>
+                <g class="node merge merge-node later" data-x="430" data-y="72"><circle r="12"/><text dy="0.35em">M</text></g>
+                <g class="label feature" data-x="430" data-y="32" transform="translate(430 32)">
+                  <rect x="-46" y="-13" width="92" height="26" rx="13"/>
+                  <text dy="0.32em">feature</text>
+                </g>
+                <g class="label main" data-x="238" data-y="108" data-x2="430" data-y2="108" transform="translate(238 108)">
+                  <rect x="-32" y="-13" width="64" height="26" rx="13"/>
+                  <text dy="0.32em">main</text>
+                </g>
+                <g class="pr-card later" data-y="0">
+                  <rect class="card" x="36" y="140" width="568" height="196" rx="16"/>
+                  <text class="muted" x="56" y="172">Pull request #142</text>
+                  <text class="name" x="56" y="202">Fix the login button theme</text>
+                  <g class="comment later">
+                    <rect x="56" y="218" width="300" height="36" rx="10" fill="#f6e2b3" stroke="#8a5e10"/>
+                    <text x="70" y="241">Check gold on a dark background.</text>
+                  </g>
+                  <circle class="status" cx="70" cy="292" r="7"/>
+                  <text x="84" y="297">tests</text>
+                  <circle class="status" cx="168" cy="292" r="7"/>
+                  <text x="182" y="297">lint</text>
+                  <g class="merge-btn">
+                    <rect class="ink" x="430" y="274" width="140" height="36" rx="8"/>
+                    <text class="on-dark merge-word" x="500" y="297" text-anchor="middle">Merge</text>
+                    <text class="on-dark merged-word later" x="500" y="297" text-anchor="middle">Merged</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <p class="stage-hint">Swipe sideways if the picture is cut off.</p>
+            <p class="stage-caption" data-final="Review happened on the host, checks passed, and the branch merged.">The branch already exists. A pull request asks someone to review it and merge it.</p>
+          </div>
+          <div class="concept-copy">
+            <h3>What it does</h3>
+            <p>A pull request is a proposal on the host: please review this branch and merge it into another, usually <code>main</code>. The branch and its commits already exist before you open it. The request shows the diff, the commits, and a place for comments. People can ask for changes. Automated checks can run against the branch. When it is accepted, the host merges according to the project’s setting: a merge commit, a squash, or a rebase. GitLab calls the same idea a merge request. The sentence on the cheat sheet is the whole social contract.</p>
+            <p class="command"><span>GitHub CLI</span><code>gh pr create</code></p>
+            <h3>Considerations</h3>
+            <ul class="considerations">
+              <li>The pull request is a conversation on the host, not a Git object. Cloning the repo does not download the review comments.</li>
+              <li>Smaller requests are easier to review and safer to revert. A request that fixes the button, redesigns the page, and renames the stylesheet is three reviews stapled together.</li>
+              <li>Open it as a draft while it is still in progress. Required reviews and status checks are rules the host adds on top of Git.</li>
+              <li>Squash merge puts one new commit on <code>main</code>. Your original commits remain on the feature branch only. Know which button the repository uses before you expect your commit messages to land as-is.</li>
+            </ul>
+            <h3>Resources</h3>
+            <ul class="resources">
+              <li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests" target="_blank" rel="noopener noreferrer"><span class="resource-title">About pull requests</span><span class="resource-source">GitHub Docs</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges" target="_blank" rel="noopener noreferrer"><span class="resource-title">About pull request merges</span><span class="resource-source">GitHub Docs</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://cli.github.com/manual/gh_pr_create" target="_blank" rel="noopener noreferrer"><span class="resource-title">gh pr create</span><span class="resource-source">GitHub CLI</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="concept" id="issue" data-anim="issue">
+        <p class="index"><span class="diamond" aria-hidden="true"></span>11</p>
+        <h2>Issue</h2>
+        <p class="lede"><strong>Issue:</strong> a ticket: bug, feature, or task.</p>
+        <div class="concept-grid">
+          <div class="stage">
+            <div class="stage-bar">
+              <p class="stage-kicker">In motion</p>
+              <button type="button" class="replay" data-replay aria-label="Replay the issue picture">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.2-3.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.2 1.8v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Replay
+              </button>
+            </div>
+            <div class="progress" aria-hidden="true"><span></span></div>
+            <div class="stage-frame">
+              <svg viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+                <rect class="card" x="130" y="28" width="380" height="304" rx="18"/>
+                <line class="perforation" x1="176" y1="48" x2="176" y2="312"/>
+                <text class="issue-num" x="198" y="84">#128</text>
+                <text class="name" x="198" y="128">Login button ignores</text>
+                <text class="name" x="198" y="154">the theme</text>
+                <g class="tag">
+                  <rect x="198" y="176" width="64" height="30" rx="15"/>
+                  <text x="230" y="196">bug</text>
+                </g>
+                <g class="pill open">
+                  <rect x="276" y="176" width="78" height="30" rx="15"/>
+                  <text x="315" y="196">Open</text>
+                </g>
+                <g class="pill closed later">
+                  <rect x="276" y="176" width="96" height="30" rx="15"/>
+                  <text x="324" y="196">Closed</text>
+                </g>
+                <g class="fixes later">
+                  <rect class="card" x="198" y="230" width="270" height="70" rx="12"/>
+                  <text class="muted" x="214" y="256">linked pull request</text>
+                  <text x="214" y="282">#142 · Fixes #128</text>
+                </g>
+              </svg>
+            </div>
+            <p class="stage-hint">Swipe sideways if the picture is cut off.</p>
+            <p class="stage-caption" data-final="The pull request said Fixes #128, so merging closed the issue.">An issue is a ticket on the host: a bug, a feature, or a task.</p>
+          </div>
+          <div class="concept-copy">
+            <h3>What it does</h3>
+            <p>An issue is a ticket on the host for a bug, a feature, or a task. It has a number, a title, a conversation, and labels. Issue #128 is how this page’s story starts: the login button ignores the theme. The issue is not part of the Git repository. A clone does not download the tracker. The code change still happens in commits on a branch, and the pull request is where that branch is reviewed. Linking them is a convention the host understands. If the pull request description says <code>Fixes #128</code>, GitHub closes the issue when that request merges.</p>
+            <p class="command"><span>GitHub CLI</span><code>gh issue create</code></p>
+            <h3>Considerations</h3>
+            <ul class="considerations">
+              <li>Write the result someone can check. For a bug: what you expected, what happened, and how to see it. “The button is wrong” is a start. “The login button stays blue after the theme switches to gold” is a ticket.</li>
+              <li><code>Fixes #128</code>, <code>Closes #128</code>, and <code>Resolves #128</code> in the pull request body are the phrases GitHub acts on. They belong in the description, and they work when the request merges into the default branch.</li>
+              <li>A small shared set of labels — bug, feature, task — keeps a list sortable. A dozen synonyms for “bug” makes the list harder to trust.</li>
+              <li>Issue templates remind people what a useful report includes. They live on the host, with the issues, not in <code>.git</code>.</li>
+            </ul>
+            <h3>Resources</h3>
+            <ul class="resources">
+              <li><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues" target="_blank" rel="noopener noreferrer"><span class="resource-title">About issues</span><span class="resource-source">GitHub Docs</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue" target="_blank" rel="noopener noreferrer"><span class="resource-title">Linking a pull request to an issue</span><span class="resource-source">GitHub Docs</span><span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository" target="_blank" rel="noopener noreferrer"><span class="resource-title">Configuring issue templates</span><span class="resource-source">GitHub Docs</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <h2>Keep going</h2>
+        <ul class="further">
+          <li><a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener noreferrer">Pro Git</a><span>The free book. The branch, merge, and rebase chapters are the ones to read next.</span></li>
+          <li><a href="https://learngitbranching.js.org/" target="_blank" rel="noopener noreferrer">Learn Git Branching</a><span>An interactive sandbox. The pictures there wait for you to type the command.</span></li>
+          <li><a href="https://docs.github.com/en/get-started" target="_blank" rel="noopener noreferrer">GitHub Docs, Get started</a><span>Remotes, pull requests, and issues, from the host’s side.</span></li>
+          <li><a href="https://ohshitgit.com/" target="_blank" rel="noopener noreferrer">Oh Shit, Git!?!</a><span>Plain-language recoveries for when a command did something you did not mean.</span></li>
+        </ul>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
