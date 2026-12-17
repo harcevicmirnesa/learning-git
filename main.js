@@ -413,25 +413,46 @@
     const toc = document.querySelector(".toc");
     const links = Array.from(toc.querySelectorAll("a"));
     const map = new Map(links.map((link) => [link.getAttribute("href").slice(1), link]));
+    const fades = { start: 20, end: 40 }; /* match --fade-start / --fade-end in .toc.is-scrollable */
 
+    // The header row only fades its edge while the links overflow it.
+    const markScrollable = () => {
+      toc.classList.toggle("is-scrollable", toc.scrollWidth > toc.clientWidth + 1);
+    };
+    markScrollable();
+    new ResizeObserver(markScrollable).observe(toc);
+    if (document.fonts) document.fonts.ready.then(markScrollable);
+
+    // Scroll the row itself rather than calling scrollIntoView, which could
+    // also nudge the page sideways where the 100vw bands meet a scrollbar.
+    const reveal = (link) => {
+      const tocRect = toc.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      const scrollable = toc.classList.contains("is-scrollable");
+      const start = scrollable ? fades.start : 4;
+      const end = scrollable ? fades.end : 4;
+      const hidden = linkRect.left < tocRect.left + start || linkRect.right > tocRect.right - end;
+      if (!hidden) return;
+      const centered = toc.scrollLeft + (linkRect.left - tocRect.left) - (toc.clientWidth - linkRect.width) / 2;
+      toc.scrollTo({ left: centered, behavior: prefersReduced() ? "auto" : "smooth" });
+    };
+
+    // The observed area is a single line across the window, 30% of the way
+    // down: whichever section crosses it is current. A ratio threshold can't
+    // work here: Chrome only reports a section as intersecting once the ratio
+    // passes the smallest threshold, and a section much taller than the
+    // window never fills enough of a strip to get there.
     const spy = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible) return;
-        links.forEach((link) => link.removeAttribute("aria-current"));
-        const current = map.get(visible.target.id);
+        const hit = entries.find((entry) => entry.isIntersecting);
+        if (!hit) return;
+        const current = map.get(hit.target.id);
         if (!current) return;
+        links.forEach((link) => link.removeAttribute("aria-current"));
         current.setAttribute("aria-current", "true");
-        const tocRect = toc.getBoundingClientRect();
-        const linkRect = current.getBoundingClientRect();
-        const clipped = linkRect.left < tocRect.left + 4 || linkRect.right > tocRect.right - 4;
-        if (clipped && toc.scrollWidth > toc.clientWidth + 8) {
-          current.scrollIntoView({ block: "nearest", inline: "nearest" });
-        }
+        reveal(current);
       },
-      { rootMargin: "-18% 0px -62% 0px", threshold: [0.15, 0.4, 0.7] }
+      { rootMargin: "-30% 0px -70% 0px" }
     );
 
     document.querySelectorAll(".concept").forEach((section) => spy.observe(section));
